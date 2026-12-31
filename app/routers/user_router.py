@@ -49,7 +49,7 @@ def delete_user(user_id : int, db : Session = Depends(get_db)):
     # please add error http scenario
     user = service.remove_user(user_id)
 
-@user.post("/user/login")
+@user.post("/login")
 def login(request : UserLoginPostRequest, db : Session = Depends(get_db)):
     service = UserService(db)
     user_id = request.user_id

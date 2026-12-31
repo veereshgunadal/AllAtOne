@@ -14,17 +14,19 @@ def create_recurring_transaction(request : RecurringTransactionPostRequest, db :
     transaction_type = request.transaction_type 	#INCOME or EXPENSE
     amount_paise = request.amount_paise 
     frequency = request.frequency	#DAILY, WEEKLY, MONTHLY, YEARLY
+    description = request.description
     start_date = request.start_date
     next_due_date = request.next_due_date
     end_date = request.end_date
     service = RecurringTransactionService(db)
-    recurring_transaction = service.create_recurring_transaction(user_id, account_id, categories_id, transaction_type, amount_paise, frequency, start_date, next_due_date, end_date)
+    recurring_transaction = service.create_recurring_transaction(user_id, account_id, categories_id, transaction_type, amount_paise, frequency, description, start_date, next_due_date, end_date)
     # please add error http
     return recurring_transaction
 
 @recurring_transaction.get("/recurring_transaction")
 def retrieve_all_recurring_transaction(db : Session = Depends(get_db)):
     service = RecurringTransactionService(db)
+    recurring_transaction = service.retrieve_all_recurring_transaction()
     return recurring_transaction
 
 @recurring_transaction.put("/recurring_transaction/{recurring_transaction_id}")

@@ -5,8 +5,8 @@ class RecurringTransactionService:
         self.db = db
         self.recurring_transaction_repository = RecurringTransactionRepository(self.db)
 
-    def create_recurring_transaction(self, user_id, account_id, categories_id, transaction_type, amount_paise, frequency, start_date, next_due_date, end_date):
-        return self.recurring_transaction_repository.create_recurring_transaction(user_id, account_id, categories_id, transaction_type, amount_paise, frequency, start_date, next_due_date, end_date)
+    def create_recurring_transaction(self, user_id, account_id, categories_id, transaction_type, amount_paise, frequency, description, start_date, next_due_date, end_date):
+        return self.recurring_transaction_repository.create_recurring_transaction(user_id, account_id, categories_id, transaction_type, amount_paise, frequency, description, start_date, next_due_date, end_date)
 
     def retrieve_all_recurring_transaction(self):
         return self.recurring_transaction_repository.retrieve_all_recurring_transaction()

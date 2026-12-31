@@ -4,7 +4,7 @@ from datetime import datetime
 
 #1
 class AccountPostRequest(BaseModel):
-    user_id : int
+    #user_id : int
     account_name : str
     account_type : str	#CASH, BANK, UPI, CREDIT_CARD, OTHER
     opening_balance_paise : int = Field(default = 0)
@@ -53,7 +53,7 @@ class TransactionPatchRequest(BaseModel):
 #7
 class BudgetPostRequest(BaseModel):
     user_id : int
-    category_id	: int
+    categories_id	: int
     budget_amount_paise	: int = Field(Default = 0)
     period_type	: str | None #	MONTHLY, YEARLY, CUSTOM
     start_date : datetime
@@ -65,10 +65,11 @@ class BudgetPatchRequest(BaseModel):
 class RecurringTransactionPostRequest(BaseModel):
     user_id	: int
     account_id : int
-    category_id	: int
+    categories_id	: int
     transaction_type : str	#INCOME or EXPENSE
     amount_paise : int = Field(Default = 0)
     frequency : str | None 	#DAILY, WEEKLY, MONTHLY, YEARLY
+    description : str | None
     start_date : datetime
     next_due_date : datetime
     end_date : datetime | None

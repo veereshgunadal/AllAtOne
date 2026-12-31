@@ -22,9 +22,12 @@ class TransactionService:
         self.db.commit()
         self.db.refresh(transaction)
         return transaction
+    
+    def retrieve_transaction_by_filter(self, from_date, to_date, types):
+        return self.transaction_repository.retrieve_transaction_by_filter(from_date, to_date, types)
 
-    def retrieve_all_transaction(self):
-        return self.transaction_repository.retrieve_all_transaction()
+    def retrieve_all_transaction(self, start_date, end_date, types):
+        return self.transaction_repository.retrieve_all_transaction(start_date, end_date, types)
     
     def update_transaction(self, transaction_id):
         return self.transaction_repository.update_transaction(transaction_id)

@@ -24,9 +24,9 @@ class UserService:
 
     def login(self, user_id, username, password):
         user = self.user_repository.retrieve_user(user_id)
-        
         if verify_hashed_password(password, user.password_hash):
-            access_token = create_access_token(username)
+            access_token = create_access_token(user_id, username)
+            print(access_token)
             return access_token
         raise ValueError("Invalid Credentials")
         

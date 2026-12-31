@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My OS | Transactions</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="/static/css/style.css" rel="stylesheet"></head>
+<body><div class="app-shell"><aside class="sidebar"><a class="brand" href="/dashboard"><span class="brand-mark small-mark">M</span><span>My OS</span></a><div class="nav-caption">WORKSPACE</div><a class="nav-link " href="/dashboard"><span class="nav-dot"></span>Dashboard</a>
+<a class="nav-link " href="accounts"><span class="nav-dot"></span>Accounts</a>
+<a class="nav-link active" href="transactions"><span class="nav-dot"></span>Transactions</a>
+<a class="nav-link " href="category"><span class="nav-dot"></span>Categories</a>
+<a class="nav-link " href="payment_methods"><span class="nav-dot"></span>Payment methods</a>
+<a class="nav-link " href="budgets"><span class="nav-dot"></span>Budgets</a>
+<a class="nav-link " href="recurring_transactions"><span class="nav-dot"></span>Recurring</a>
+<a class="nav-link " href="reports"><span class="nav-dot"></span>Reports</a><div class="sidebar-bottom"><button class="nav-link" id="logoutButton">↪ Logout</button></div></aside>
+<main class="main-content"><header class="topbar"><button class="btn btn-light d-lg-none" id="menuToggle" aria-label="Toggle menu">☰</button><div><div class="eyebrow">PERSONAL FINANCE</div><h1>Transactions</h1></div><div class="user-chip"><span class="avatar">U</span><span id="currentUser">My account</span></div></header>
+<div class="page-intro"><p>Record and review every rupee coming in and going out.</p></div>
+        <section class="panel mb-3">
+          <div class="panel-heading">
+            <h2>Transaction history</h2>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#itemModal">+ Add transaction</button>
+          </div>
+          <div class="row g-2 px-3 pb-3">
+            <form id="transactionfilterForm">
+                <input class="form-control" type="date" id="fromDate" aria-label="From date"><br>
+                <input class="form-control" type="date" id="toDate" aria-label="To date"><br>
+                <select class="form-select" id="typeFilter">
+                  <option value="">All types</option>
+                  <option>INCOME</option>
+                  <option>EXPENSE</option>
+                  <option>cash</option>
+                </select><br>
+              <div class="col-md-3">
+                <button class="btn btn-outline-secondary w-100" type="submit">Apply filters</button>
+              </div>
+            </form>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Type</th>
+                  <th>Account</th>
+                  <th>Category</th>
+                  <th class="text-end">Amount</th>
+                </tr>
+                </thead>
+                <tbody id="dataRows">
+                </tbody>
+              </table>
+            </div>
+        </section>
+        </main></div>
+        <div class="modal fade" id="itemModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title fs-5">Add / edit item</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <form id="transactionForm">
+              <label class="form-label" for="user_id">UserId</label>
+              <input class="form-control mb-3" id="user_id" name="user_id" autocomplete="user_id" required>
+              <label class="form-label" for="account_id">Account Type</label>
+              <select class="form-control mb-3" id="account_id" name="account_id" required>
+                <option value="">Select Account</option>
+              </select>
+              <label class="form-label" for="categories_id">Category_Name</label>
+              <select class="form-control mb-3" id="categories_id" name="categories_id" required>
+                <option value="">Select Category</option>
+              </select>
+              <label class="form-label" for="amount_paise">amount_paise</label>
+              <input class="form-control mb-3" type = "number" id="amount_paise" name="amount_paise" autocomplete="amount_paise" required>
+              <label class="form-label" for="transaction_type">transaction_type</label>
+              <input class="form-control mb-3" id="transaction_type" name="transaction_type" autocomplete="transaction_type">
+              <label class="form-label" for="transaction_date">transaction_date</label>
+              <input class="form-control mb-3" type = "date" id="transaction_date" name="transaction_date" autocomplete="transaction_date">
+              <label class="form-label" for="description">description</label>
+              <input class="form-control mb-3"  id="description" name="description" autocomplete="description">
+              <label class="form-label" for="reference_number">reference_number</label>
+              <input class="form-control mb-3"  id="reference_number" name="reference_number" autocomplete="reference_number">
+              <label class="form-label" for="payment_method_id">payment_method_id</label>
+              <input class="form-control mb-3" id="payment_method_id" name="payment_method_id" autocomplete="payment_method_id">
+              <label class="form-label" for="notes">notes</label>
+              <input class="form-control mb-3" id="notes" name="notes" autocomplete="notes">
+              <label class="form-label" for="status">status</label>
+              <input class="form-control mb-3" id="status" name="status" autocomplete="status">
+              <button class="btn btn-primary w-100" type="submit">Create Tranasaction</button>
+              <p class="small text-danger mt-3 mb-0" id="createMessage"></p>
+            </form>
+            
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+        </div></div></div>
+        
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/static/js/config.js"></script><script src="/static/js/common.js"></script><script src="/static/js/transaction.js"></script></body></html>

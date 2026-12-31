@@ -3,12 +3,14 @@ from services.finance.account_service import AccountService
 from schemas.finance import AccountPostRequest, AccountPatchRequest
 from sqlalchemy.orm import Session
 from database.database import get_db
+from security_dependancy import get_authenticated_user
 
 account = APIRouter()
 
 @account.post("/account")
-def create_account(request : AccountPostRequest, db : Session = Depends(get_db)):
-    user_id = request.user_id
+def create_account(request : AccountPostRequest, db : Session = Depends(get_db), user_id : int = Depends(get_authenticated_user)):
+    user_id = user_id
+    print(user_id)
     account_name = request.account_name
     account_type = request.account_type 	#CASH, BANK, UPI, CREDIT_CARD, OTHER
     opening_balance_paise = request.opening_balance_paise

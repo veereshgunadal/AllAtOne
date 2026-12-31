@@ -140,6 +140,7 @@ class RecurringTransactionModel(Base):
     transaction_type = Column(String, nullable = False)	#INCOME or EXPENSE
     amount_paise = Column(Integer, default = 0)
     frequency =	Column(String)	#DAILY, WEEKLY, MONTHLY, YEARLY
+    description = Column(String)
     start_date = Column(DateTime, nullable = False)
     next_due_date =	Column(DateTime, nullable = False)
     end_date = Column(DateTime)

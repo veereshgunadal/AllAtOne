@@ -3,6 +3,8 @@ from schemas.finance import TransactionPostRequest, TransactionPatchRequest
 from services.finance.transaction_service import TransactionService
 from database.database import get_db
 from sqlalchemy.orm import Session
+from datetime import datetime, date
+from typing import Optional
 
 transaction = APIRouter()
 
@@ -24,10 +26,19 @@ def create_transaction(request : TransactionPostRequest, db : Session = Depends(
     # please add error http
     return transaction
 
-@transaction.get("/transaction")
-def retrieve_all_transaction(db : Session = Depends(get_db)):
+@transaction.get("/transaction_by_filter")
+def retrieve_transaction_by_filter(from_date : datetime, to_date : datetime, types : str, db : Session = Depends(get_db)):
     service = TransactionService(db)
-    transaction = service.retrieve_all_transaction()
+    transaction = service.retrieve_transaction_by_filter(from_date, to_date, types)
+    print("filter ",from_date, to_date, types)
+    return transaction 
+
+@transaction.get("/transaction")
+def retrieve_all_transaction(from_date : Optional[date] = None, to_date : Optional[date] = None, types : Optional[str] = None, db : Session = Depends(get_db)):
+    # first i write start_date : date = None, may be sending as None, write optional[date] = None
+
+    service = TransactionService(db)
+    transaction = service.retrieve_all_transaction(from_date, to_date, types)
     return transaction
 
 @transaction.put("/transaction/{transaction_id}")

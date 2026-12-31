@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My OS | Dashboard</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="/static/css/style.css" rel="stylesheet"></head>
+<body><div class="app-shell"><aside class="sidebar"><a class="brand" href="/dashboard"><span class="brand-mark small-mark">M</span><span>My OS</span></a><div class="nav-caption">WORKSPACE</div><a class="nav-link active" href="/dashboard"><span class="nav-dot"></span>Dashboard</a>
+<a class="nav-link " href="/accounts"><span class="nav-dot"></span>Accounts</a>
+<a class="nav-link " href="/transactions"><span class="nav-dot"></span>Transactions</a>
+<a class="nav-link " href="/category"><span class="nav-dot"></span>Categories</a>
+<a class="nav-link " href="/payment_methods"><span class="nav-dot"></span>Payment methods</a>
+<a class="nav-link " href="/budgets"><span class="nav-dot"></span>Budgets</a>
+<a class="nav-link " href="/recurring_transactions"><span class="nav-dot"></span>Recurring</a>
+<a class="nav-link " href="/reports"><span class="nav-dot"></span>Reports</a><div class="sidebar-bottom"><button class="nav-link" id="logoutButton">↪ Logout</button></div></aside>
+<main class="main-content"><header class="topbar"><button class="btn btn-light d-lg-none" id="menuToggle" aria-label="Toggle menu">☰</button><div><div class="eyebrow">PERSONAL FINANCE</div><h1>Dashboard</h1></div><div class="user-chip"><span class="avatar">U</span><span id="currentUser">My account</span></div></header>
+<div class="page-intro"><p>Overview of your money and recent activity.</p></div>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3"><div class="stat-card">
+            <span>Total balance</span><strong id="totalBalance" value=""></strong>
+            <small>Across active accounts</small></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="stat-card">
+            <span>Income this month</span><strong class="text-success" id="monthIncome" value=""></strong>
+            <small>Money received</small>
+          </div></div>
+          <div class="col-sm-6 col-xl-3"><div class="stat-card">
+            <span>Expenses this month</span><strong class="text-danger" id="monthExpense" value=""></strong>
+            <small>Money spent</small></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="stat-card">
+            <span>Net this month</span><strong id="monthNet" value="₹"></strong>
+            <small>Income minus expenses</small></div></div>
+        </div>
+        <section class="panel"><div class="panel-heading"><h2>Recent transactions</h2><a href="/transactions">View all</a></div>
+          <div class="table-responsive">
+            <table class="table align-middle"><thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Account</th>
+                <th class="text-end">Amount</th>
+              </tr></thead>
+              <tbody id="recentTransaction">
+                </tbody></table></div>
+        </section>
+        </main></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/config.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/transaction.js"></script>
+<script src="/static/js/dashboard.js"></script></body></html>

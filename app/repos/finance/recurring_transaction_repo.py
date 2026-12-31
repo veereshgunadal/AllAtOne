@@ -4,14 +4,14 @@ class RecurringTransactionRepository:
     def __init__(self, db):
         self.db = db
 
-    def create_recurring_transaction(self, user_id, account_id, categories_id, transaction_type, amount_paise, frequency, start_date, next_due_date, end_date):
-        recurring_transaction = RecurringTransactionModel(user_id=user_id, account_id=account_id, categories_id=categories_id, transaction_type=transaction_type, amount_paise=amount_paise, frequency=frequency, start_date=start_date, next_due_date=next_due_date, end_date=end_date)
+    def create_recurring_transaction(self, user_id, account_id, categories_id, transaction_type, amount_paise, frequency, description, start_date, next_due_date, end_date):
+        recurring_transaction = RecurringTransactionModel(user_id=user_id, account_id=account_id, categories_id=categories_id, transaction_type=transaction_type, amount_paise=amount_paise, frequency=frequency, description=description, start_date=start_date, next_due_date=next_due_date, end_date=end_date)
         self.db.add(recurring_transaction)
         self.db.commit()
         self.db.refresh(recurring_transaction)
         return recurring_transaction
 
-    def retrieve_recurring_transaction(self):
+    def retrieve_all_recurring_transaction(self):
         recurring_transaction = self.db.query(RecurringTransactionModel).all()
         return recurring_transaction
 
