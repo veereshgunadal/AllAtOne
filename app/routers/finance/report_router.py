@@ -27,7 +27,7 @@ def get_report_account(db : Session = Depends(get_db), user_id : int = Depends(g
     report = service.get_report_account()
     return report
 
-@report.get("/report/monthly")
+@report.get("/report/month")
 def get_report_month(db : Session = Depends(get_db), user_id : int = Depends(get_authenticated_user)):
     service = ReportService(db)
     report = service.get_report_month()
