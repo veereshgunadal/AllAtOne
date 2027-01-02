@@ -11,8 +11,24 @@
 <a class="nav-link active" href="reports"><span class="nav-dot"></span>Reports</a><div class="sidebar-bottom"><button class="nav-link" id="logoutButton">↪ Logout</button></div></aside>
 <main class="main-content"><header class="topbar"><button class="btn btn-light d-lg-none" id="menuToggle" aria-label="Toggle menu">☰</button><div><div class="eyebrow">PERSONAL FINANCE</div><h1>Reports</h1></div><div class="user-chip"><span class="avatar">U</span><span id="currentUser">My account</span></div></header>
 <div class="page-intro"><p>Review balances, income and expenses.</p></div>
-        <div class="row g-3"><div class="col-lg-6"><section class="panel"><h2>Account balances</h2><div id="balanceReport" class="empty-state">Connect your balances API.</div></section></div>
-        <div class="col-lg-6"><section class="panel"><h2>Income and expenses</h2><div id="incomeExpenseReport" class="empty-state">Connect your summary API.</div></section></div></div>
+        <div class="row g-3">
+          <div class="col lg-6">
+             <section class="panel">
+                <h2>Account balances</h2>
+                <div id="balanceReport" class="empty-state">
+                  <div>
+                        <h2 id="acctType" value="">A</h2>
+                  </div>
+                  <div>
+                        <h2 id="acctBalance" value="">B</h2>
+                  </div>
+                </div>
+             </section>
+          </div>
+        </div>
+        <div class="col lg-6"><section class="panel">
+                <h2>Income and expenses</h2>
+                <div id="incomeExpenseReport" class="empty-state">Connect your summary API.</div></section></div></div>
         </main></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/static/js/config.js"></script>

@@ -11,6 +11,10 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
     const accounts = await apiRequest(API.report+`/account`);
     console.log("account report API response:", accounts);
+    accounts.slice(0,1).forEach(account => {
+      document.getElementById("acctType").textContent = account.account_type;
+      document.getElementById("acctBalance").textContent = account.total_income;
+    });
 
   }catch(error){
     console.error("reports load failed:", error);
